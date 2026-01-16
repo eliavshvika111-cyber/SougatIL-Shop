@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>NougatIL | חנות השרת</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="store">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <h2>חנות</h2>
+        <ul>
+            <li onclick="showCategory('home')">דף הבית</li>
+            <li onclick="showCategory('vip')">חבילות VIP</li>
+            <li onclick="showCategory('gangs')">סלוטים</li>
+            <li onclick="showCategory('gangs-kg')">קילו בסטאש </li>
+            <li onclick="showCategory('unban')">הורדת באן</li>
+            <li onclick="showCategory('ped')">PED מותאם</li>
+            <li onclick="showCategory('vehicles')">רכבים מותאמים</li>
+        </ul>
+    </aside>
+
+    <!-- ================= CONTENT ================= -->
+    <main class="content">
+
+        <!-- HOME -->
+        <section id="home" class="category active" dir="rtl">
+            <h1>ברוכים הבאים לחנות השרת</h1>
+
+            <div class="home-box">
+                <p>
+                    ברוכים הבאים לחנות הרשמית של השרת 🎮<br><br>
+                    כאן תוכלו לרכוש:
+                    <br>• חבילות VIP
+                    <br>• שדרוגים לגאנגים
+                    <br>• רכבים ו־PED מותאמים אישית
+                    <br>• הורדת באן
+                    <br><br>
+                    ⚠️ כל רכישה נבדקת ומטופלת ע״י צוות השרת
+                </p>
+            </div>
+
+            <div class="home-box">
+                <button class="home-link-btn" onclick="scrollToSection('trust')">
+                    🔒 אמינות
+                </button>
+
+                <button class="home-link-btn" onclick="scrollToSection('management')">
+                    👑 הנהלת השרת
+                </button>
+            </div>
+
+
+            <div class="store-rating">
+                <h3>⭐ דרג את החנות</h3>
+                <div class="stars" id="storeStars">
+                    <span onclick="rateStore(1)">★</span>
+                    <span onclick="rateStore(2)">★</span>
+                    <span onclick="rateStore(3)">★</span>
+                    <span onclick="rateStore(4)">★</span>
+                    <span onclick="rateStore(5)">★</span>
+                </div>
+                <div id="storeRatingText">דירוג נוכחי: 0 / 5</div>
+            </div>
+
+            <button class="discord-btn"
+                 onclick="window.open('https://discord.gg/amYF7nDXvY','_blank')">
+                  כניסה לדיסקורד השרת
+           </button>
+     
+
+         </section> <!-- ✅ סגירת HOME – זה התיקון הקריטי -->
+     
+        <!-- ================= VIP ================= -->
+        <section id="vip" class="category" dir="rtl">
+            <h1>חבילות VIP</h1>
+
+            <div class="item">
+                <h3>VIP 1</h3>
+                <p>500,000$ • אופנוע מותאם</p>
+                <span class="price">USD 2.50</span>
+                <button onclick="addToCartWithGift(this,'VIP 1',5)">
+                    הוסף לעגלה
+                </button>
+            </div>
+
+            <div class="item">
+                <h3>VIP 2</h3>
+                <p>1,000,000$ • רכב • בית</p>
+                <span class="price">USD 5.00</span>
+                <button onclick="addToCartWithGift(this,'VIP 2',8)">
+                    הוסף לעגלה
+                </button>
+            </div>
+
+            <div class="item">
+                <h3>VIP 3</h3>
+                <p>רכב מותאם • PED מותאם • בית</p>
+                <span class="price">USD 7.50</span>
+                <button onclick="addToCartWithGift(this,'VIP 3',10)">
+                    הוסף לעגלה
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= GANGS SLOTS ================= -->
+        <section id="gangs" class="category" dir="rtl">
+            <h1>גאנגים – סלוטים</h1>
+
+            <div class="item">
+                <h3>תוספת סלוטים למחסן גאנג</h3>
+
+                <select onchange="updateGangPrice(this)">
+                    <option value="2">+10 סלוטים</option>
+                    <option value="4">+25 סלוטים</option>
+                    <option value="6">+50 סלוטים</option>
+                </select>
+
+                <span class="price">USD 2.50</span>
+                <button onclick="addToCartWithGift(this,'Gang Slots',2)">
+                    הוסף לעגלה
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= GANGS KG ================= -->
+<section id="gangs-kg" class="category" dir="rtl">
+    <h1>גאנגים – משקל (KG)</h1>
+
+    <div class="item">
+        <h3>תוספת משקל למחסן גאנג</h3>
+
+        <select onchange="updateGangKGPrice(this)">
+            <option value="2">+50 KG</option>
+            <option value="3.5">+100 KG</option>
+            <option value="5">+200 KG</option>
+        </select>
+
+        <span class="price">USD 2.00</span>
+
+        <button onclick="addGangKGToCart(this)">
+            הוסף לעגלה
+        </button>
+    </div>
+</section>
+        <!-- ================= UNBAN ================= -->
+        <section id="unban" class="category" dir="rtl">
+            <h1>הורדת באנים (Unban)</h1>
+
+            <div class="item">
+                <h3>הורדת באן (צ׳יטים)</h3>
+                <span class="price">USD 9.00</span>
+                <button onclick="addToCart('Unban Cheater',9)">
+                    הוסף לעגלה
+                </button>
+            </div>
+
+            <div class="item">
+                <h3>הורדת באן (+10 ימים)</h3>
+                <span class="price">USD 6.00</span>
+                <button onclick="addToCart('Unban 10+',6)">
+                    הוסף לעגלה
+                </button>
+            </div>
+
+            <div class="item">
+                <h3>הורדת באן (2–10 ימים)</h3>
+                <span class="price">USD 3.00</span>
+                <button onclick="addToCart('Unban 2-10',3)">
+                    הוסף לעגלה
+                </button>
+            </div>
+
+            <div class="item">
+                <h3>הורדת באן (0–1 ימים)</h3>
+                <span class="price">USD 0.90</span>
+                <button onclick="addToCart('Unban 0-1',0.9)">
+                    הוסף לעגלה
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PED ================= -->
+        <section id="ped" class="category" dir="rtl">
+            <h1>PED מותאם</h1>
+
+            <div class="item">
+                <h3>PED קסטום</h3>
+                <p>עיצוב PED מותאם אישית</p>
+                <span class="price">USD 4.50</span>
+                <button onclick="addToCart('Custom PED',7)">
+                    הוסף לעגלה
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= VEHICLES ================= -->
+        <section id="vehicles" class="category" dir="rtl">
+            <h1>רכבים מותאמים</h1>
+
+            <div class="item">
+                <h3>רכב מותאם אישית</h3>
+                <p>רכב ייחודי עם התאמה מלאה</p>
+                <span class="price">USD 3.50</span>
+                <button onclick="addToCart('Custom Vehicle',9)">
+                    הוסף לעגלה
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= CART ================= -->
+    <aside class="cart">
+        <h2>🛒 עגלה (<span id="cart-count">0</span>)</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-total">
+            סה״כ: <span id="cart-total">0.00 USD</span>
+        </div>
+
+        <button class="checkout-btn" onclick="goToDiscordCheckout()">
+            מעבר לתשלום
+        </button>
+        <button class="clear-cart-btn" onclick="clearCart()">נקה עגלה</button>
+    </aside>
+
+</div>
+
+<script src="script.js"></script>
+
+<!-- ================= PAYMENT MODAL ================= -->
+<div id="payment-modal" class="payment-modal" style="display:none;">
+    <div class="payment-box" dir="rtl">
+        <h2>בחר שיטת תשלום</h2>
+
+        <button class="pay-btn paypal" onclick="payPaypal()">
+            💙 תשלום ב-PayPal
+        </button>
+
+        <button class="pay-btn bit" onclick="openBit()">
+            💳 תשלום ב-Bit
+        </button>
+
+        <button class="pay-btn cash" onclick="openTicket('Cash')">
+            💵 תשלום ב-Cash
+        </button>
+
+        <button class="close-btn" onclick="closePayment()">
+            סגור
+        </button>
+    </div>
+</div>
+
+<!-- BIT MODAL -->
+<div id="bitModal" class="payment-modal" style="display:none;">
+    <div class="payment-box" dir="rtl">
+        <h2>תשלום ב-Bit</h2>
+        <p>סרקו את הברקוד ושלחו את הסכום</p>
+
+        <img src="bit-qr.png" alt="Bit QR" class="qr-image">
+
+        <p class="small-text">
+            לאחר התשלום פתחו טיקט בדיסקורד עם צילום מסך
+        </p>
+
+        <button onclick="closeBit()">סגור</button>
+    </div>
+</div>
+
+<!-- ================= TRUST SECTION ================= -->
+<section id="trust" class="category trust-section" dir="rtl">
+    
+    <div class="trust-header">
+        <h1>🔒 אמינות</h1>
+        <span class="trust-percent">100%</span>
+    </div>
+
+    <section class="happy-buyers" dir="rtl">
+    <h2>😊 הקונים הכי מרוצים</h2>
+
+    <div class="buyer">⭐ נדב – “שירות פצצה, קיבלתי VIP תוך 5 דקות”</div>
+    <div class="buyer">⭐ אופיר – “אמין ומהיר, ממליץ”</div>
+    <div class="buyer">⭐ בנון – “אחלה הנהלה, קנייה בטוחה”</div>
+    </section>
+
+
+    <h2 id="management">👑 הנהלת השרת</h2>
+
+    <div class="admins">
+    <div class="admin-card">
+        <img src="images/admin1.jpg" alt="מנהל ראשי">
+        <p> Founder | OneTap </p>
+    </div>
+
+    <div class="admin-card">
+           <img src="images/admin2.jpg" alt="מנהל ראשי">
+           <p> Founder | Nougat </p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= RATING MODAL ================= -->
+<div id="ratingModal" class="payment-modal" style="display:none;">
+    <div class="payment-box" dir="rtl">
+        <h2>⭐ דרג את החנות</h2>
+        <p>נשמח לשמוע איך הייתה החוויה שלך</p>
+
+        <div class="stars" id="ratingStars">
+            <span onclick="selectRating(1)">★</span>
+            <span onclick="selectRating(2)">★</span>
+            <span onclick="selectRating(3)">★</span>
+            <span onclick="selectRating(4)">★</span>
+            <span onclick="selectRating(5)">★</span>
+        </div>
+
+        <p id="ratingValue">דירוג: 0 / 5</p>
+
+        <button class="checkout-btn" onclick="submitRating()">שלח דירוג</button>
+        <button class="clear-cart-btn" onclick="closeRating()">סגור</button>
+    </div>
+</div>
+
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+    <div class="loader">
+        <span class="blue-dot"></span>
+        <span class="loader-text">NougatIL</span>
+    </div>
+</div>
+
+<script src="logs.js"></script>
+<script src="script.js"></script>
+
+
+<button onclick="window.open('http://localhost:3000/login','_blank')">
+🔐 פאנל לוגים
+</button>
+
+
+</body>
+</html>
